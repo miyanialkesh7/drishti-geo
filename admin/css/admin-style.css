@@ -3,8 +3,6 @@
  * Scoped to #drishti-geo-dashboard to prevent conflicts with WordPress default admin styles.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono&display=swap');
-
 #drishti-geo-dashboard {
 	--purple-500: #818cf8;
 	--purple-600: #6366f1;
@@ -26,8 +24,8 @@
 	--slate-900: #0f172a;
 	--slate-950: #020617;
 	
-	--font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-	--font-mono: 'Space Mono', Consolas, Monaco, monospace;
+	--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Consolas, Monaco, "Liberation Mono", monospace;
 	
 	--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 	--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);

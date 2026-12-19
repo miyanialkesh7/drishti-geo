@@ -15,11 +15,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Handles admin menu, asset enqueuing, AJAX callbacks, and dashboard rendering.
+ *
+ * @since 1.0.0
  */
 class Drishti_GEO_Admin {
 
 	/**
 	 * Scanner collaborator, injectable for testing.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @var Drishti_GEO_Scanner|null
 	 */
@@ -27,6 +31,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * Constructor
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param Drishti_GEO_Scanner|null $scanner Optional scanner instance (for testing); defaults to a new one per use.
 	 */
@@ -54,6 +60,8 @@ class Drishti_GEO_Admin {
 	 * Scan options (provider/key/model) can change between requests, so a fresh default instance
 	 * is built per call unless one was injected via the constructor.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @return Drishti_GEO_Scanner
 	 */
 	private function get_scanner(): Drishti_GEO_Scanner {
@@ -62,6 +70,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * Add Admin Menu Item
+	 *
+	 * @since 1.0.0
 	 */
 	public function add_admin_menu(): void {
 		add_menu_page(
@@ -77,6 +87,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * Enqueue styles and scripts on our settings page.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $hook Current admin page hook suffix.
 	 */
@@ -115,7 +127,7 @@ class Drishti_GEO_Admin {
 			array(
 				'ajax_url'              => admin_url( 'admin-ajax.php' ),
 				'nonce'                 => wp_create_nonce( 'drishti_geo_nonce' ),
-				'engines'               => array( 'openai', 'gemini', 'perplexity', 'claude', 'siri' ),
+				'engines'               => Drishti_GEO_Scanner::ENGINE_IDS,
 				'active_provider_label' => isset( $provider_labels[ $active_provider ] ) ? $provider_labels[ $active_provider ] : __( 'AI API', 'drishti-geo' ),
 				'i18n'                  => array(
 					'enterApiKeyFirst'      => __( 'Please enter an API Key first.', 'drishti-geo' ),
@@ -133,9 +145,9 @@ class Drishti_GEO_Admin {
 					'scanning'              => __( 'Scanning...', 'drishti-geo' ),
 					/* translators: %s: active AI provider label (e.g. OpenAI, Gemini). */
 					'queryingModelVia'      => __( 'Querying model via %s...', 'drishti-geo' ),
-					'mentioned'             => __( '✅ Mentioned', 'drishti-geo' ),
-					'missing'               => __( '❌ Missing', 'drishti-geo' ),
-					'failed'                => __( '❌ Failed', 'drishti-geo' ),
+					'mentioned'             => __( 'Mentioned', 'drishti-geo' ),
+					'missing'               => __( 'Missing', 'drishti-geo' ),
+					'failed'                => __( 'Failed', 'drishti-geo' ),
 					'rebuildingScore'       => __( 'Rebuilding Score...', 'drishti-geo' ),
 					'doneReloading'         => __( 'Done! Reloading...', 'drishti-geo' ),
 					'runAiScan'             => __( 'Run AI Scan', 'drishti-geo' ),
@@ -156,13 +168,18 @@ class Drishti_GEO_Admin {
 
 
 	/**
-	 * Check local robots.txt and search visibility configurations
+	 * Check local robots.txt and search visibility configurations.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return array{blocked: bool, reason: string} Whether AI crawlers appear to be blocked, and a
+	 *                                              human-readable explanation when they are.
 	 */
 	public function check_robots_txt(): array {
 		$blocked = false;
 		$reason  = '';
 
-		// 1. Check WordPress setting for Search Engine Visibility
+		// 1. Check the WordPress "Search Engine Visibility" setting (blog_public = 0 means discourage indexing).
 		if ( '0' === get_option( 'blog_public', '1' ) ) {
 			$blocked = true;
 			$reason  = __( 'WordPress "Search Engine Visibility" option is set to discourage indexing, which inserts Disallow: / to your virtual robots.txt.', 'drishti-geo' );
@@ -175,7 +192,8 @@ class Drishti_GEO_Admin {
 				$wp_filesystem = $this->get_filesystem();
 				$content       = $wp_filesystem ? $wp_filesystem->get_contents( $robots_file ) : false;
 				if ( $content ) {
-					// Pattern check for Disallow: / under global or AI bot headings.
+					// Look for a blanket "User-agent: * / Disallow: /" block first (the "(?:$|\n)" end anchor
+					// stops "Disallow: /private" from matching), then for per-AI-bot blocks below.
 					if ( preg_match( '/User-agent:\s*\*\s*Disallow:\s*\/\s*($|\n)/i', $content ) ) {
 						$blocked = true;
 						$reason  = __( 'Physical robots.txt file exists and contains a global "Disallow: /" directive.', 'drishti-geo' );
@@ -195,7 +213,8 @@ class Drishti_GEO_Admin {
 			}
 		}
 
-		// 3. A site-root ai.txt that explicitly permits AI crawlers overrides a robots.txt-level block.
+		// 3. A virtual ai.txt that explicitly permits AI crawlers overrides a robots.txt-level block,
+		// so the warning banner is cleared once the Auto-Fix has been applied.
 		if ( $blocked && $this->ai_txt_allows_crawlers() ) {
 			$blocked = false;
 			$reason  = '';
@@ -209,6 +228,10 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * Whether a virtual ai.txt exists and does not itself contain a Disallow directive.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return bool True when ai.txt is present and permissive.
 	 */
 	private function ai_txt_allows_crawlers(): bool {
 		$content = get_option( 'drishti_geo_aitxt_content', '' );
@@ -219,6 +242,10 @@ class Drishti_GEO_Admin {
 	/**
 	 * Auto-Fix AI blockers: restore search visibility and grant AI crawlers explicit
 	 * access via ai.txt, rather than editing the physical robots.txt file.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return true Always true; the rules are stored via update_option().
 	 */
 	private function autofix_robots_txt() {
 		// 1. Check Search Engine Visibility setting.
@@ -235,6 +262,10 @@ class Drishti_GEO_Admin {
 	 * (see drishti_geo_maybe_serve_aitxt()) instead of writing a physical file. Writing
 	 * directly into ABSPATH is unreliable because ABSPATH does not always match the
 	 * public web root (e.g. some hosting setups install WordPress outside of it).
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return true Always true once the rules are stored.
 	 */
 	private function write_ai_txt() {
 		$content  = "# ai.txt - Generative Engine Optimization Rules\n";
@@ -266,6 +297,8 @@ class Drishti_GEO_Admin {
 	/**
 	 * Safely initialize and return the WP_Filesystem instance.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @return WP_Filesystem_Base|false
 	 */
 	private function get_filesystem() {
@@ -289,6 +322,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * AJAX: verify an API key/model combination for the given provider.
+	 *
+	 * @since 1.0.0
 	 */
 	public function ajax_test_connection(): void {
 		check_ajax_referer( 'drishti_geo_nonce', 'nonce' );
@@ -298,9 +333,8 @@ class Drishti_GEO_Admin {
 			return;
 		}
 
-		$posted_provider   = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : 'openrouter';
-		$allowed_providers = array( 'openrouter', 'openai', 'gemini', 'perplexity', 'anthropic' );
-		$provider          = in_array( $posted_provider, $allowed_providers, true ) ? $posted_provider : 'openrouter';
+		$posted_provider = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : 'openrouter';
+		$provider        = in_array( $posted_provider, Drishti_GEO_Scanner::PROVIDER_IDS, true ) ? $posted_provider : 'openrouter';
 
 		$scanner = $this->get_scanner();
 
@@ -322,6 +356,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * AJAX: run a single-engine scan and return its result.
+	 *
+	 * @since 1.0.0
 	 */
 	public function ajax_run_engine_scan(): void {
 		check_ajax_referer( 'drishti_geo_nonce', 'nonce' );
@@ -331,10 +367,9 @@ class Drishti_GEO_Admin {
 			return;
 		}
 
-		$engine_id       = isset( $_POST['engine_id'] ) ? sanitize_key( wp_unslash( $_POST['engine_id'] ) ) : '';
-		$allowed_engines = array( 'openai', 'gemini', 'perplexity', 'claude', 'siri' );
+		$engine_id = isset( $_POST['engine_id'] ) ? sanitize_key( wp_unslash( $_POST['engine_id'] ) ) : '';
 
-		if ( ! in_array( $engine_id, $allowed_engines, true ) ) {
+		if ( ! in_array( $engine_id, Drishti_GEO_Scanner::ENGINE_IDS, true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unknown or missing engine ID.', 'drishti-geo' ) ) );
 			return;
 		}
@@ -352,6 +387,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * AJAX: persist client-collected scan results and recompute the checklist/score.
+	 *
+	 * @since 1.0.0
 	 */
 	public function ajax_save_scan_results(): void {
 		check_ajax_referer( 'drishti_geo_nonce', 'nonce' );
@@ -364,26 +401,31 @@ class Drishti_GEO_Admin {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each element is individually sanitized in the loop below.
 		$results = isset( $_POST['results'] ) ? wp_unslash( $_POST['results'] ) : array();
 
-		// Sanitize results array structure.
+		// Sanitize results array structure: only known engine IDs are kept, and each
+		// transcript is length-capped so a forged request cannot bloat the options table.
 		$sanitized_results = array();
 		if ( is_array( $results ) ) {
 			foreach ( $results as $engine => $data ) {
-				if ( ! is_array( $data ) ) {
+				$engine_key = sanitize_key( (string) $engine );
+				if ( ! is_array( $data ) || ! in_array( $engine_key, Drishti_GEO_Scanner::ENGINE_IDS, true ) ) {
 					continue;
 				}
-				$sanitized_results[ sanitize_key( $engine ) ] = array(
+				$transcript = ( isset( $data['transcript'] ) && is_string( $data['transcript'] ) ) ? $data['transcript'] : '';
+
+				$sanitized_results[ $engine_key ] = array(
 					'mentioned'  => isset( $data['mentioned'] ) ? filter_var( $data['mentioned'], FILTER_VALIDATE_BOOLEAN ) : false,
-					'transcript' => isset( $data['transcript'] ) ? sanitize_textarea_field( $data['transcript'] ) : '',
+					'transcript' => Drishti_GEO_Scanner::limit_transcript( sanitize_textarea_field( $transcript ) ),
 				);
 			}
 		}
 
-		update_option( 'drishti_geo_scan_results', $sanitized_results );
+		// Scan data is only read on the admin screen, so it must not be autoloaded on every request.
+		update_option( 'drishti_geo_scan_results', $sanitized_results, false );
 		update_option( 'drishti_geo_last_scan_time', current_time( 'mysql' ) );
 
 		$scanner   = $this->get_scanner();
 		$checklist = $scanner->calculate_9_point_checklist( $sanitized_results );
-		update_option( 'drishti_geo_checklist_results', $checklist );
+		update_option( 'drishti_geo_checklist_results', $checklist, false );
 
 		// Calculate overall score (0 to 100) based on checklist.
 		$total_score = 0;
@@ -402,6 +444,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * AJAX: apply the AI-blocker auto-fix (search visibility + ai.txt).
+	 *
+	 * @since 1.0.0
 	 */
 	public function ajax_autofix_robots(): void {
 		check_ajax_referer( 'drishti_geo_nonce', 'nonce' );
@@ -411,17 +455,15 @@ class Drishti_GEO_Admin {
 			return;
 		}
 
-		$fix = $this->autofix_robots_txt();
-		if ( is_wp_error( $fix ) ) {
-			wp_send_json_error( array( 'message' => $fix->get_error_message() ) );
-			return;
-		}
+		$this->autofix_robots_txt();
 
 		wp_send_json_success( array( 'message' => __( 'AI crawlers granted access via ai.txt!', 'drishti-geo' ) ) );
 	}
 
 	/**
 	 * AJAX: generate the ai.txt file in the site root.
+	 *
+	 * @since 1.0.0
 	 */
 	public function ajax_generate_aitxt(): void {
 		check_ajax_referer( 'drishti_geo_nonce', 'nonce' );
@@ -431,11 +473,7 @@ class Drishti_GEO_Admin {
 			return;
 		}
 
-		$generate = $this->write_ai_txt();
-		if ( is_wp_error( $generate ) ) {
-			wp_send_json_error( array( 'message' => $generate->get_error_message() ) );
-			return;
-		}
+		$this->write_ai_txt();
 
 		wp_send_json_success( array( 'message' => __( 'ai.txt generated successfully! It is now served at /ai.txt.', 'drishti-geo' ) ) );
 	}
@@ -447,6 +485,8 @@ class Drishti_GEO_Admin {
 	/**
 	 * Handle the settings form submission on 'admin_init' (i.e. before any HTML is sent),
 	 * so we can safely redirect afterwards (PRG pattern) and avoid form-resubmission on refresh.
+	 *
+	 * @since 1.0.0
 	 */
 	public function handle_settings_save(): void {
 		if ( ! isset( $_POST['drishti_geo_save_settings'] ) ) {
@@ -454,7 +494,7 @@ class Drishti_GEO_Admin {
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
+			wp_die( esc_html__( 'You do not have permission to change these settings.', 'drishti-geo' ), '', array( 'response' => 403 ) );
 		}
 
 		check_admin_referer( 'drishti_geo_settings_nonce' );
@@ -464,28 +504,32 @@ class Drishti_GEO_Admin {
 		update_option( 'drishti_geo_brand_name', $brand_name_input );
 		update_option( 'drishti_geo_keywords', $keywords_input );
 
-		// API Provider.
-		$allowed_providers = array( 'openrouter', 'openai', 'gemini', 'perplexity', 'anthropic' );
-		$posted_provider   = isset( $_POST['api_provider'] ) ? sanitize_key( wp_unslash( $_POST['api_provider'] ) ) : '';
-		$provider          = in_array( $posted_provider, $allowed_providers, true )
+		// API Provider: anything outside the allowlist falls back to OpenRouter.
+		$posted_provider = isset( $_POST['api_provider'] ) ? sanitize_key( wp_unslash( $_POST['api_provider'] ) ) : '';
+		$provider        = in_array( $posted_provider, Drishti_GEO_Scanner::PROVIDER_IDS, true )
 			? $posted_provider
 			: 'openrouter';
 		update_option( 'drishti_geo_api_provider', $provider );
 
-		// Per-provider API keys.
-		$provider_keys = array( 'openrouter', 'openai', 'gemini', 'perplexity', 'anthropic' );
+		$provider_keys = Drishti_GEO_Scanner::PROVIDER_IDS;
+
+		// Per-provider API keys. These are secrets, so they are stored with autoload disabled
+		// and are therefore not loaded into memory on every front-end request.
 		foreach ( $provider_keys as $p ) {
 			$field = $p . '_key';
 			if ( isset( $_POST[ $field ] ) && is_string( $_POST[ $field ] ) ) {
-				update_option( 'drishti_geo_' . $p . '_key', sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) );
+				update_option( 'drishti_geo_' . $p . '_key', sanitize_text_field( wp_unslash( $_POST[ $field ] ) ), false );
 			}
 		}
 
-		// Per-provider models.
+		// Per-provider models. Only IDs that exist in that provider's model list are accepted.
 		foreach ( $provider_keys as $p ) {
 			$field = $p . '_model';
 			if ( isset( $_POST[ $field ] ) && is_string( $_POST[ $field ] ) ) {
-				update_option( 'drishti_geo_' . $p . '_model', sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) );
+				$model = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
+				if ( array_key_exists( $model, Drishti_GEO_Scanner::get_provider_models( $p ) ) ) {
+					update_option( 'drishti_geo_' . $p . '_model', $model );
+				}
 			}
 		}
 
@@ -499,7 +543,7 @@ class Drishti_GEO_Admin {
 		$daily = isset( $_POST['daily_scan'] ) ? '1' : '0';
 		update_option( 'drishti_geo_daily_scan', $daily );
 
-		// PRG pattern: redirect back to the settings tab instead of re-rendering inline,
+		// PRG (Post/Redirect/Get) pattern: redirect back to the settings tab instead of re-rendering inline,
 		// so a page refresh never triggers a "confirm form resubmission" resave.
 		$drishti_geo_redirect_url = add_query_arg( array( 'drishti_geo_updated' => '1' ), admin_url( 'admin.php?page=drishti-geo' ) ) . '#tab-settings';
 		wp_safe_redirect( $drishti_geo_redirect_url );
@@ -508,6 +552,8 @@ class Drishti_GEO_Admin {
 
 	/**
 	 * Render Admin Dashboard Page HTML.
+	 *
+	 * @since 1.0.0
 	 */
 	public function render_dashboard(): void {
 		// Show a success notice after the PRG redirect from handle_settings_save().
@@ -535,7 +581,7 @@ class Drishti_GEO_Admin {
 		$perplexity_model = get_option( 'drishti_geo_perplexity_model', 'sonar' );
 		$anthropic_model  = get_option( 'drishti_geo_anthropic_model', 'claude-opus-5' );
 
-		// Derive the active key for scan-readiness check.
+		// A scan is ready to run when the active provider has a stored key, or a reusable AI Client connection.
 		$active_key_option   = 'drishti_geo_' . sanitize_key( $api_provider ) . '_key';
 		$api_key             = get_option( $active_key_option, '' );
 		$use_existing_option = 'drishti_geo_' . sanitize_key( $api_provider ) . '_use_existing';
@@ -556,7 +602,7 @@ class Drishti_GEO_Admin {
 			}
 		}
 
-		// Calculate score (0 - 100).
+		// Calculate score (0 - 100): each of the 9 pillars is worth up to 10 points, so the maximum is 90.
 		$overall_score = 0;
 		if ( ! empty( $checklist ) ) {
 			$total_score = 0;
@@ -580,8 +626,8 @@ class Drishti_GEO_Admin {
 					<div class="last-scan-time">
 						<span class="dashicons dashicons-clock"></span>
 						<?php
-						/* translators: %s: date and time of the last scan */
-						printf( esc_html__( 'Last Scan: %s', 'drishti-geo' ), esc_html( $last_scan ) );
+						/* translators: %s: date and time of the last scan, in the site's date/time format. */
+						printf( esc_html__( 'Last Scan: %s', 'drishti-geo' ), esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (string) $last_scan ) ) );
 						?>
 					</div>
 				<?php endif; ?>
@@ -616,7 +662,11 @@ class Drishti_GEO_Admin {
 								<span class="dashicons dashicons-info"></span>
 								<?php
 								echo wp_kses(
-									__( 'Please fill in settings in the <a href="#" class="go-to-settings-tab">Configuration Tab</a> before running a scan.', 'drishti-geo' ),
+									sprintf(
+										/* translators: %s: link to the Configuration tab. */
+										__( 'Please fill in settings in the %s before running a scan.', 'drishti-geo' ),
+										'<a href="#" class="go-to-settings-tab">' . esc_html__( 'Configuration Tab', 'drishti-geo' ) . '</a>'
+									),
 									array(
 										'a' => array(
 											'href'  => array(),
@@ -706,12 +756,12 @@ class Drishti_GEO_Admin {
 									<div class="engine-status-tag">
 										<?php if ( $has_data ) : ?>
 											<?php if ( $mentioned ) : ?>
-												<span class="tag tag-green"><span class="pulse-dot green-dot"></span> <?php esc_html_e( '✅ Mentioned', 'drishti-geo' ); ?></span>
+												<span class="tag tag-green"><span class="pulse-dot green-dot"></span> <span aria-hidden="true">✅</span> <?php esc_html_e( 'Mentioned', 'drishti-geo' ); ?></span>
 											<?php else : ?>
-												<span class="tag tag-red"><span class="pulse-dot red-dot"></span> <?php esc_html_e( '❌ Missing', 'drishti-geo' ); ?></span>
+												<span class="tag tag-red"><span class="pulse-dot red-dot"></span> <span aria-hidden="true">❌</span> <?php esc_html_e( 'Missing', 'drishti-geo' ); ?></span>
 											<?php endif; ?>
 										<?php else : ?>
-											<span class="tag tag-gray"><?php esc_html_e( '⚪ Not Scanned', 'drishti-geo' ); ?></span>
+											<span class="tag tag-gray"><span aria-hidden="true">⚪</span> <?php esc_html_e( 'Not Scanned', 'drishti-geo' ); ?></span>
 										<?php endif; ?>
 									</div>
 								</div>
@@ -804,7 +854,7 @@ class Drishti_GEO_Admin {
 									<tr>
 										<th scope="row"><label for="keywords"><?php esc_html_e( 'Target Keywords', 'drishti-geo' ); ?></label></th>
 										<td>
-											<input name="keywords" type="text" id="keywords" value="<?php echo esc_attr( $keywords ); ?>" class="regular-text" placeholder="best CRM software, enterprise solutions" required />
+											<input name="keywords" type="text" id="keywords" value="<?php echo esc_attr( $keywords ); ?>" class="regular-text" placeholder="<?php echo esc_attr__( 'best CRM software, enterprise solutions', 'drishti-geo' ); ?>" required />
 											<p class="description"><?php esc_html_e( 'A comma-separated list of keywords that will trigger AI engine searches.', 'drishti-geo' ); ?></p>
 										</td>
 									</tr>
@@ -947,7 +997,7 @@ class Drishti_GEO_Admin {
 								</table>
 
 								<div class="submit-button-row">
-									<input type="submit" name="drishti_geo_save_settings" id="submit" class="button button-primary action-btn-purple" value="<?php esc_html_e( 'Save Settings', 'drishti-geo' ); ?>" />
+									<input type="submit" name="drishti_geo_save_settings" id="submit" class="button button-primary action-btn-purple" value="<?php esc_attr_e( 'Save Settings', 'drishti-geo' ); ?>" />
 								</div>
 							</form>
 						</div>
@@ -986,7 +1036,7 @@ Allow: /</code></pre>
 				<div class="modal-window">
 					<div class="modal-header">
 						<h3 id="modal-title"><?php esc_html_e( 'Engine Scan Transcript', 'drishti-geo' ); ?></h3>
-						<button class="modal-close-btn">&times;</button>
+						<button type="button" class="modal-close-btn" aria-label="<?php esc_attr_e( 'Close', 'drishti-geo' ); ?>">&times;</button>
 					</div>
 					<div class="modal-body">
 						<div class="transcript-meta">
@@ -995,7 +1045,7 @@ Allow: /</code></pre>
 						<textarea id="modal-transcript-content" readonly></textarea>
 					</div>
 					<div class="modal-footer">
-						<button class="button button-secondary modal-close-btn-bottom"><?php esc_html_e( 'Close', 'drishti-geo' ); ?></button>
+						<button type="button" class="button button-secondary modal-close-btn-bottom"><?php esc_html_e( 'Close', 'drishti-geo' ); ?></button>
 					</div>
 				</div>
 			</div>
@@ -1005,6 +1055,8 @@ Allow: /</code></pre>
 
 	/**
 	 * Render Individual Checklist Accordion Item HTML.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param array  $checklist Full 9-pillar checklist, keyed by pillar slug.
 	 * @param string $key       Pillar slug to render from the checklist.
@@ -1020,6 +1072,8 @@ Allow: /</code></pre>
 			? '<span class="dashicons dashicons-yes-alt status-icon-green"></span>'
 			: '<span class="dashicons dashicons-dismiss status-icon-red"></span>';
 		$status_class = $is_opt ? 'pillar-optimized' : 'pillar-action';
+		/* translators: %d: points awarded for an optimized pillar. */
+		$optimized_label = sprintf( __( 'Optimized (+%d)', 'drishti-geo' ), 10 );
 		?>
 		<details class="checklist-details <?php echo esc_attr( $status_class ); ?>">
 			<summary class="checklist-summary">
@@ -1029,7 +1083,7 @@ Allow: /</code></pre>
 				</div>
 				<div class="summary-right">
 					<?php if ( $is_opt ) : ?>
-						<span class="badge badge-green"><?php esc_html_e( 'Optimized', 'drishti-geo' ); ?> (+10)</span>
+						<span class="badge badge-green"><?php echo esc_html( $optimized_label ); ?></span>
 					<?php else : ?>
 						<span class="badge badge-red"><?php esc_html_e( 'Action Required', 'drishti-geo' ); ?></span>
 					<?php endif; ?>

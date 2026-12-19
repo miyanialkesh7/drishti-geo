@@ -16,11 +16,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Handles multi-provider API interactions, scanning logic, and 9-pillar GEO calculation.
+ *
+ * @since 1.0.0
  */
 class Drishti_GEO_Scanner {
 
 	/**
 	 * Active API provider key (openrouter|openai|gemini|perplexity|anthropic)
+	 *
+	 * @since 1.0.0
 	 *
 	 * @var string
 	 */
@@ -29,12 +33,16 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Active API key for the selected provider
 	 *
+	 * @since 1.0.0
+	 *
 	 * @var string
 	 */
 	private string $api_key;
 
 	/**
 	 * Selected model for the active provider
+	 *
+	 * @since 1.0.0
 	 *
 	 * @var string
 	 */
@@ -43,12 +51,16 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Brand Name to search for
 	 *
+	 * @since 1.0.0
+	 *
 	 * @var string
 	 */
 	private string $brand_name;
 
 	/**
 	 * Keywords to search for
+	 *
+	 * @since 1.0.0
 	 *
 	 * @var string
 	 */
@@ -57,6 +69,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Whether the active provider is configured to reuse an existing WordPress AI Client
 	 * connection instead of Drishti GEO's own stored API key.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @var bool
 	 */
@@ -67,6 +81,8 @@ class Drishti_GEO_Scanner {
 	 * Only providers with an official WordPress AI Client implementation are listed here;
 	 * OpenRouter and Perplexity have no AI Client provider and always use a manual key.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @var array<string,string>
 	 */
 	private const AI_CLIENT_PROVIDER_MAP = array(
@@ -76,7 +92,37 @@ class Drishti_GEO_Scanner {
 	);
 
 	/**
+	 * Supported API provider slugs. Single source of truth for every allowlist check.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var string[]
+	 */
+	public const PROVIDER_IDS = array( 'openrouter', 'openai', 'gemini', 'perplexity', 'anthropic' );
+
+	/**
+	 * AI engine IDs scanned on each run. Single source of truth for every allowlist check.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var string[]
+	 */
+	public const ENGINE_IDS = array( 'openai', 'gemini', 'perplexity', 'claude', 'siri' );
+
+	/**
+	 * Maximum number of characters kept from any single engine transcript. Stops a
+	 * misbehaving provider (or a forged request) from bloating the options table.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var int
+	 */
+	public const MAX_TRANSCRIPT_LENGTH = 20000;
+
+	/**
 	 * Constructor — loads active provider, key, and model from DB.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct() {
 		$this->provider      = get_option( 'drishti_geo_api_provider', 'openrouter' );
@@ -91,9 +137,37 @@ class Drishti_GEO_Scanner {
 	}
 
 	/**
+	 * Whether everything needed to run a scan is configured: a brand, keywords, and either a
+	 * stored API key or a reusable WordPress AI Client connection.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return bool
+	 */
+	public function is_configured(): bool {
+		return ! empty( $this->brand_name )
+			&& ! empty( $this->keywords )
+			&& ( $this->use_existing || ! empty( $this->api_key ) );
+	}
+
+	/**
+	 * Trim a transcript to MAX_TRANSCRIPT_LENGTH characters.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $text Transcript text.
+	 * @return string
+	 */
+	public static function limit_transcript( string $text ): string {
+		return mb_substr( $text, 0, self::MAX_TRANSCRIPT_LENGTH );
+	}
+
+	/**
 	 * Whether the given Drishti GEO provider has a matching, already-configured WordPress AI
 	 * Client connection (e.g. registered by "AI Provider for OpenAI/Anthropic/Google") that
 	 * Drishti GEO can reuse instead of asking the user for a separate API key.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $provider Drishti GEO provider slug.
 	 * @return bool
@@ -112,6 +186,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Smoke-test the existing WordPress AI Client connection for the given provider.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $provider Drishti GEO provider slug.
 	 * @return true|WP_Error
@@ -133,6 +209,8 @@ class Drishti_GEO_Scanner {
 	 * Steers model selection toward the configured model (or a lightweight default) instead of
 	 * letting the AI Client auto-pick, and retries briefly on transient overload errors (429/503).
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $provider Drishti GEO provider slug.
 	 * @param string $prompt   Prompt text.
 	 * @param string $model    Preferred model ID (optional).
@@ -150,6 +228,7 @@ class Drishti_GEO_Scanner {
 			)
 		);
 
+		// Retry only transient overload errors (HTTP 429/503), with a short back-off between attempts.
 		$max_attempts = 3;
 		for ( $attempt = 1; $attempt <= $max_attempts; $attempt++ ) {
 			try {
@@ -176,6 +255,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Available models per provider.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $provider Provider key.
 	 * @return array
@@ -233,6 +314,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Get configured model ID by engine key (used for OpenRouter default mapping).
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $engine_id One of: openai, gemini, perplexity, claude, siri.
 	 * @return string
 	 */
@@ -248,7 +331,15 @@ class Drishti_GEO_Scanner {
 	}
 
 	/**
-	 * Construct prompt for the scan
+	 * Construct the prompt sent to every AI engine for a scan.
+	 *
+	 * The prompt asks for a strict JSON reply ({"mentioned": bool, "transcript": string}) so the
+	 * response can be parsed reliably; extract_mentioned_and_transcript() handles replies that
+	 * ignore that instruction.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string The fully assembled prompt.
 	 */
 	public function get_scan_prompt(): string {
 		$brand = ! empty( $this->brand_name ) ? $this->brand_name : get_bloginfo( 'name' );
@@ -263,6 +354,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Test the connection for the given provider and api key.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $api_key  The API key to test.
 	 * @param string $provider The provider slug.
@@ -279,7 +372,9 @@ class Drishti_GEO_Scanner {
 		// Cache the smoke-test result briefly, keyed to this exact provider/model/key
 		// combination, so repeated clicks don't re-hit the provider's API each time.
 		// Any change to the key or model produces a different cache key automatically.
-		$cache_key = 'drishti_geo_test_' . md5( $provider . '|' . $effective_model . '|' . $api_key );
+		// The key is HMAC-hashed with the site's salt so the raw secret (or a bare, crackable
+		// md5 of it) is never written to the options table as part of the transient name.
+		$cache_key = 'drishti_geo_test_' . hash_hmac( 'sha256', $provider . '|' . $effective_model . '|' . $api_key, wp_salt( 'auth' ) );
 		$cached    = get_transient( $cache_key );
 		if ( false !== $cached ) {
 			return true === $cached ? true : new WP_Error( 'api_error', $cached );
@@ -310,6 +405,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Resolve a safe model for provider smoke tests when none is selected.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $provider Provider slug.
 	 * @param string $model Preferred model (if any).
 	 * @return string
@@ -337,6 +434,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Smoke-test an OpenRouter API key.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $api_key API key to test.
 	 * @param string $model   Model ID to use for the test request.
@@ -368,6 +467,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Smoke-test an OpenAI API key.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $api_key API key to test.
 	 * @param string $model   Model ID to use for the test request.
 	 * @return true|WP_Error
@@ -396,13 +497,16 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Smoke-test a Gemini API key.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $api_key API key to test.
 	 * @param string $model   Model ID to use for the test request.
 	 * @return true|WP_Error
 	 */
 	private function test_gemini( string $api_key, string $model ) {
+		// The key travels in a header (not the query string) so it never lands in server or proxy logs.
 		// phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
-		$url     = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( $model ) . ':generateContent?key=' . rawurlencode( trim( $api_key ) );
+		$url     = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( $model ) . ':generateContent';
 		$body    = wp_json_encode(
 			array(
 				'contents' => array(
@@ -410,12 +514,17 @@ class Drishti_GEO_Scanner {
 				),
 			)
 		);
-		$headers = array( 'Content-Type' => 'application/json' );
+		$headers = array(
+			'Content-Type'   => 'application/json',
+			'x-goog-api-key' => trim( $api_key ),
+		);
 		return $this->do_http_test( $url, $body, $headers );
 	}
 
 	/**
 	 * Smoke-test a Perplexity API key.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $api_key API key to test.
 	 * @param string $model   Model ID to use for the test request.
@@ -444,6 +553,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Smoke-test an Anthropic API key.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $api_key API key to test.
 	 * @param string $model   Model ID to use for the test request.
@@ -475,6 +586,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Generic HTTP POST tester — returns true on 200, WP_Error otherwise.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $url     Request URL.
 	 * @param string $body    JSON-encoded request body.
 	 * @param array  $headers Request headers.
@@ -503,6 +616,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Translate provider HTTP errors into clearer user-facing messages.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param int    $code HTTP status code.
 	 * @param string $body Raw response body.
@@ -535,6 +650,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Run scan for a single engine using the active provider.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $engine_id One of: openai, gemini, perplexity, claude, siri.
 	 * @return array|WP_Error
 	 */
@@ -546,7 +663,6 @@ class Drishti_GEO_Scanner {
 		}
 
 		if ( empty( $this->api_key ) ) {
-			/* translators: %s provider label */
 			return new WP_Error( 'missing_key', __( 'API key is not configured. Please add your key in the Configuration tab.', 'drishti-geo' ) );
 		}
 
@@ -568,6 +684,8 @@ class Drishti_GEO_Scanner {
 	 * Run the scan prompt through a reused WordPress AI Client connection, instead of
 	 * Drishti GEO's own stored API key.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $prompt Fully assembled scan prompt.
 	 * @return array|WP_Error
 	 */
@@ -588,6 +706,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Run the scan prompt against OpenRouter.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $engine_id AI engine key, used to pick the per-engine default model.
 	 * @param string $prompt    Fully assembled scan prompt.
@@ -627,6 +747,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Run the scan prompt against OpenAI.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $prompt Fully assembled scan prompt.
 	 * @return array|WP_Error
 	 */
@@ -659,13 +781,16 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Run the scan prompt against Gemini.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $prompt Fully assembled scan prompt.
 	 * @return array|WP_Error
 	 */
 	private function scan_via_gemini( string $prompt ) {
 		$model = ! empty( $this->model ) ? $this->model : 'gemini-3.5-flash-lite';
+		// The key travels in a header (not the query string) so it never lands in server or proxy logs.
 		// phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
-		$url     = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( $model ) . ':generateContent?key=' . rawurlencode( trim( $this->api_key ) );
+		$url     = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( $model ) . ':generateContent';
 		$body    = wp_json_encode(
 			array(
 				'contents'         => array(
@@ -675,7 +800,10 @@ class Drishti_GEO_Scanner {
 				'generationConfig' => array( 'responseMimeType' => 'application/json' ),
 			)
 		);
-		$headers = array( 'Content-Type' => 'application/json' );
+		$headers = array(
+			'Content-Type'   => 'application/json',
+			'x-goog-api-key' => trim( $this->api_key ),
+		);
 		$raw     = $this->do_http_scan( $url, $body, $headers );
 		if ( is_wp_error( $raw ) ) {
 			return $raw;
@@ -685,6 +813,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Run the scan prompt against Perplexity.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $prompt Fully assembled scan prompt.
 	 * @return array|WP_Error
@@ -716,6 +846,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Run the scan prompt against Anthropic.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $prompt Fully assembled scan prompt.
 	 * @return array|WP_Error
@@ -751,6 +883,8 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Generic HTTP POST for scans (45s timeout).
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $url     Request URL.
 	 * @param string $body    JSON-encoded request body.
 	 * @param array  $headers Request headers.
@@ -772,25 +906,32 @@ class Drishti_GEO_Scanner {
 		if ( 200 !== $code ) {
 			$res_body = wp_remote_retrieve_body( $response );
 			$err_data = json_decode( $res_body, true );
-			$err_msg  = isset( $err_data['error']['message'] )
-				? $err_data['error']['message']
-				: /* translators: %d HTTP response code */ sprintf( __( 'API response code %d.', 'drishti-geo' ), $code );
+			// Providers return {"error":{"message":"..."}}, but never trust the shape: only a
+			// plain string is surfaced to the admin, and it is sanitized first.
+			if ( is_array( $err_data ) && isset( $err_data['error']['message'] ) && is_string( $err_data['error']['message'] ) ) {
+				$err_msg = sanitize_text_field( $err_data['error']['message'] );
+			} else {
+				/* translators: %d: HTTP response code returned by the AI provider. */
+				$err_msg = sprintf( __( 'API response code %d.', 'drishti-geo' ), $code );
+			}
 			return new WP_Error( 'api_error', $err_msg );
 		}
 		return wp_remote_retrieve_body( $response );
 	}
 
-	/** ---- Response parsers ---- */
+	// ---- Response parsers ----
 
 	/**
 	 * Parses OpenAI-compatible responses (OpenRouter, OpenAI, Perplexity).
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $body Raw JSON response body.
 	 * @return array|WP_Error
 	 */
 	private function parse_openai_style_response( string $body ) {
 		$data = json_decode( $body, true );
-		if ( ! isset( $data['choices'][0]['message']['content'] ) ) {
+		if ( ! isset( $data['choices'][0]['message']['content'] ) || ! is_string( $data['choices'][0]['message']['content'] ) ) {
 			return new WP_Error( 'invalid_response', __( 'Invalid response format from API.', 'drishti-geo' ) );
 		}
 		$content = $data['choices'][0]['message']['content'];
@@ -800,12 +941,14 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Parses Gemini generateContent responses.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $body Raw JSON response body.
 	 * @return array|WP_Error
 	 */
 	private function parse_gemini_response( string $body ) {
 		$data = json_decode( $body, true );
-		if ( ! isset( $data['candidates'][0]['content']['parts'][0]['text'] ) ) {
+		if ( ! isset( $data['candidates'][0]['content']['parts'][0]['text'] ) || ! is_string( $data['candidates'][0]['content']['parts'][0]['text'] ) ) {
 			return new WP_Error( 'invalid_response', __( 'Invalid response format from Gemini API.', 'drishti-geo' ) );
 		}
 		$content = $data['candidates'][0]['content']['parts'][0]['text'];
@@ -814,6 +957,8 @@ class Drishti_GEO_Scanner {
 
 	/**
 	 * Parses Anthropic Messages API responses.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param string $body Raw JSON response body.
 	 * @return array|WP_Error
@@ -828,7 +973,7 @@ class Drishti_GEO_Scanner {
 		// Newer models may return thinking blocks before the text block, so find the text.
 		$content = '';
 		foreach ( (array) ( $data['content'] ?? array() ) as $block ) {
-			if ( isset( $block['type'], $block['text'] ) && 'text' === $block['type'] ) {
+			if ( isset( $block['type'], $block['text'] ) && 'text' === $block['type'] && is_string( $block['text'] ) ) {
 				$content .= $block['text'];
 			}
 		}
@@ -842,33 +987,43 @@ class Drishti_GEO_Scanner {
 	/**
 	 * Common logic: extract {mentioned, transcript} from any text content.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param string $content Raw AI response text.
 	 * @return array
 	 */
 	private function extract_mentioned_and_transcript( string $content ): array {
+		// The prompt asks for raw JSON, but models often wrap it in prose or code fences, so
+		// grab everything from the first "{" to the last "}" and try to decode that.
 		$json_extracted = array();
 		if ( preg_match( '/\{.*\}/s', $content, $matches ) ) {
 			$json_extracted = json_decode( $matches[0], true );
 		}
 
 		if ( is_array( $json_extracted ) && isset( $json_extracted['mentioned'] ) ) {
+			$transcript = ( isset( $json_extracted['transcript'] ) && is_string( $json_extracted['transcript'] ) )
+				? $json_extracted['transcript']
+				: $content;
+
 			return array(
 				'mentioned'  => (bool) $json_extracted['mentioned'],
-				'transcript' => isset( $json_extracted['transcript'] ) ? sanitize_textarea_field( $json_extracted['transcript'] ) : sanitize_textarea_field( $content ),
+				'transcript' => self::limit_transcript( sanitize_textarea_field( $transcript ) ),
 			);
 		}
 
-		// Fallback: check for brand name in raw content.
+		// Fallback: the reply was not valid JSON, so look for the brand name in the raw text.
 		$brand     = ! empty( $this->brand_name ) ? $this->brand_name : get_bloginfo( 'name' );
 		$mentioned = ( stripos( $content, $brand ) !== false );
 		return array(
 			'mentioned'  => $mentioned,
-			'transcript' => sanitize_textarea_field( $content ),
+			'transcript' => self::limit_transcript( sanitize_textarea_field( $content ) ),
 		);
 	}
 
 	/**
 	 * Run local scans & parse transcripts to build the 9-pillar optimization checklist.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param array $scan_results Per-engine scan results, keyed by engine ID.
 	 * @return array
@@ -876,7 +1031,7 @@ class Drishti_GEO_Scanner {
 	public function calculate_9_point_checklist( array $scan_results ): array {
 		$checklist = array();
 
-		// Fetch local homepage HTML safely for parsing.
+		// Fetch the homepage HTML once; pillars 1, 3, 4 and 5 are all derived from this single request.
 		$homepage_url  = home_url();
 		$html_response = wp_remote_get( $homepage_url, array( 'timeout' => 10 ) );
 		$homepage_html = '';
@@ -888,7 +1043,7 @@ class Drishti_GEO_Scanner {
 		$keywords_raw = ! empty( $this->keywords ) ? $this->keywords : '';
 		$keywords_arr = array_filter( array_map( 'trim', explode( ',', $keywords_raw ) ) );
 
-		// Assemble all transcripts for off-page checks.
+		// Merge every engine transcript into one string (and count mentions) for the off-page pillars (6-8).
 		$all_transcripts = '';
 		$mention_count   = 0;
 		if ( is_array( $scan_results ) ) {
@@ -909,7 +1064,7 @@ class Drishti_GEO_Scanner {
 		// Pillar 1: Brand Entity Alignment (Schema).
 		$has_schema = false;
 		if ( ! empty( $homepage_html ) ) {
-			// Search for schema.org type definitions.
+			// Heuristic: look for schema.org JSON-LD declaring a brand-level entity type.
 			if ( stripos( $homepage_html, 'schema.org' ) !== false &&
 				( stripos( $homepage_html, '"@type": "Organization"' ) !== false ||
 					stripos( $homepage_html, '"@type": "Brand"' ) !== false ||
@@ -968,8 +1123,8 @@ class Drishti_GEO_Scanner {
 				'title'          => __( '2. Information Freshness (Content Age)', 'drishti-geo' ),
 				'status'         => 'optimized',
 				'score'          => 10,
-				/* translators: %s: publish date of the latest post */
-				'description'    => sprintf( __( 'Your latest content was published on %s (less than 30 days ago).', 'drishti-geo' ), $post_date ),
+				/* translators: %s: publish date of the latest post, formatted per the site's date format. */
+				'description'    => sprintf( __( 'Your latest content was published on %s (less than 30 days ago).', 'drishti-geo' ), mysql2date( get_option( 'date_format' ), $post_date ) ),
 				'recommendation' => __( 'No action required. Keep updating your site regularly to feed real-time search models.', 'drishti-geo' ),
 				'snippet'        => '',
 			);
@@ -979,8 +1134,8 @@ class Drishti_GEO_Scanner {
 				'status'         => 'action',
 				'score'          => 0,
 				'description'    => ! empty( $post_date )
-					/* translators: %s: publish date of the latest post */
-					? sprintf( __( 'The latest post was published on %s (older than 30 days ago).', 'drishti-geo' ), $post_date )
+					/* translators: %s: publish date of the latest post, formatted per the site's date format. */
+					? sprintf( __( 'The latest post was published on %s (older than 30 days ago).', 'drishti-geo' ), mysql2date( get_option( 'date_format' ), $post_date ) )
 					: __( 'No published posts were found on your site.', 'drishti-geo' ),
 				'recommendation' => __( 'Publish a new post or update an existing one weekly. AI crawlers favor active content domains.', 'drishti-geo' ),
 				'snippet'        => '',
@@ -1027,7 +1182,7 @@ class Drishti_GEO_Scanner {
 		$has_conversational = false;
 		if ( ! empty( $homepage_html ) ) {
 			$body_text = wp_strip_all_tags( $homepage_html );
-			// Check for conversational pronoun count.
+			// Heuristic: more than 10 first/second-person pronouns suggests chat-friendly copy.
 			$pronouns      = array( 'we', 'our', 'you', 'your', 'us', 'i', 'my' );
 			$matches_count = 0;
 			foreach ( $pronouns as $pronoun ) {
@@ -1062,7 +1217,7 @@ class Drishti_GEO_Scanner {
 		$has_contextual = false;
 		$missing_kw     = array();
 		if ( ! empty( $homepage_html ) && ! empty( $keywords_arr ) ) {
-			// Extract page titles & headings.
+			// Collect the <title> plus every H1/H2, then require each target keyword to appear in that text.
 			preg_match( '/<title>(.*?)<\/title>/is', $homepage_html, $title_match );
 			$header_text = '';
 			preg_match_all( '/<h[12][^>]*>(.*?)<\/h[12]>/is', $homepage_html, $h_matches );
@@ -1115,8 +1270,8 @@ class Drishti_GEO_Scanner {
 				'title'          => __( '6. Direct Brand Citation', 'drishti-geo' ),
 				'status'         => 'optimized',
 				'score'          => 10,
-				/* translators: %d: number of AI engines that mentioned the brand */
-				'description'    => sprintf( __( 'Your brand was mentioned in %d of the 5 active AI engine search results.', 'drishti-geo' ), $mention_count ),
+				/* translators: 1: number of AI engines that mentioned the brand, 2: total number of AI engines scanned. */
+				'description'    => sprintf( __( 'Your brand was mentioned in %1$d of the %2$d active AI engine search results.', 'drishti-geo' ), $mention_count, count( self::ENGINE_IDS ) ),
 				'recommendation' => __( 'Good off-page presence. Continue building reviews and mentions.', 'drishti-geo' ),
 				'snippet'        => '',
 			);
@@ -1182,6 +1337,7 @@ class Drishti_GEO_Scanner {
 				$pos_matches += substr_count( strtolower( $all_transcripts ), $pos );
 			}
 
+			// Sentiment is a simple keyword tally: flag the pillar only when negative cues outnumber positive ones.
 			// $pos_matches is never negative, so a strictly-greater $neg_matches is already > 0.
 			if ( $neg_matches > $pos_matches ) {
 				$sentiment_status = 'action';

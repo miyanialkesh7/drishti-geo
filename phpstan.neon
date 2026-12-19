@@ -22,7 +22,7 @@ parameters:
             # to not exit (e.g. under PHPUnit), so it is intentional defensive code, not a bug.
             message: '#^Unreachable statement - code above always terminates\.$#'
             path: includes/class-drishti-geo-admin.php
-            count: 10
+            count: 8
         -
             # preg_match_all() can fail (e.g. a PCRE backtrack-limit error on large external
             # HTML) and leave $h_matches unset; PHPStan's stub return type assumes success, so

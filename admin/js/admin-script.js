@@ -351,12 +351,12 @@
 
 			if (mentioned) {
 				card.addClass('status-mentioned');
-				card.find('.engine-status-tag').html('<span class="tag tag-green"><span class="pulse-dot green-dot"></span> ' + i18n.mentioned + '</span>');
+				card.find('.engine-status-tag').html('<span class="tag tag-green"><span class="pulse-dot green-dot"></span> <span aria-hidden="true">✅</span> ' + i18n.mentioned + '</span>');
 			} else {
 				card.addClass('status-missing');
 				var tagHtml = isError
-					? '<span class="tag tag-red"><span class="pulse-dot red-dot"></span> ' + i18n.failed + '</span>'
-					: '<span class="tag tag-red"><span class="pulse-dot red-dot"></span> ' + i18n.missing + '</span>';
+					? '<span class="tag tag-red"><span class="pulse-dot red-dot"></span> <span aria-hidden="true">❌</span> ' + i18n.failed + '</span>'
+					: '<span class="tag tag-red"><span class="pulse-dot red-dot"></span> <span aria-hidden="true">❌</span> ' + i18n.missing + '</span>';
 				card.find('.engine-status-tag').html(tagHtml);
 			}
 		}
