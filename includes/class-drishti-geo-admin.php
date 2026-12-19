@@ -245,7 +245,7 @@ class Drishti_GEO_Admin {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @return true|WP_Error True on success.
+	 * @return true Always true; the rules are stored via update_option().
 	 */
 	private function autofix_robots_txt() {
 		// 1. Check Search Engine Visibility setting.
@@ -265,7 +265,7 @@ class Drishti_GEO_Admin {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @return true|WP_Error True once the rules are stored.
+	 * @return true Always true once the rules are stored.
 	 */
 	private function write_ai_txt() {
 		$content  = "# ai.txt - Generative Engine Optimization Rules\n";
