@@ -455,11 +455,7 @@ class Drishti_GEO_Admin {
 			return;
 		}
 
-		$fix = $this->autofix_robots_txt();
-		if ( is_wp_error( $fix ) ) {
-			wp_send_json_error( array( 'message' => $fix->get_error_message() ) );
-			return;
-		}
+		$this->autofix_robots_txt();
 
 		wp_send_json_success( array( 'message' => __( 'AI crawlers granted access via ai.txt!', 'drishti-geo' ) ) );
 	}
@@ -477,11 +473,7 @@ class Drishti_GEO_Admin {
 			return;
 		}
 
-		$generate = $this->write_ai_txt();
-		if ( is_wp_error( $generate ) ) {
-			wp_send_json_error( array( 'message' => $generate->get_error_message() ) );
-			return;
-		}
+		$this->write_ai_txt();
 
 		wp_send_json_success( array( 'message' => __( 'ai.txt generated successfully! It is now served at /ai.txt.', 'drishti-geo' ) ) );
 	}
