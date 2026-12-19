@@ -2,9 +2,9 @@
 Contributors: techeshta, alkesh7, bhattu, seljabhalala
 Tags: generative engine optimization, ai visibility, robots.txt, chatgpt, gemini
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,9 +51,6 @@ The data sent to whichever provider is active is limited to: the brand name and 
 * **OpenRouter** — an aggregator used for AI visibility scans and connection testing when OpenRouter is the selected provider, routing the request to the OpenAI/Google/Anthropic model you pick from its catalog.
 [Terms of service](https://openrouter.ai/terms), [Privacy policy](https://openrouter.ai/privacy)
 
-* **Google Fonts** — the Drishti GEO admin dashboard loads the "Outfit" and "Space Mono" typefaces from Google's font CDN. This request is made only when a logged-in administrator views the Drishti GEO settings page, and sends that browser's IP address and user agent to Google. No visitor-facing pages are affected.
-[Google Fonts privacy information](https://developers.google.com/fonts/faq/privacy), [Google privacy policy](https://policies.google.com/privacy)
-
 == Screenshots ==
 
 1. Command Center — AI Search Engine Visibility Matrix showing per-engine mention status (OpenAI SearchGPT, Google Gemini, Perplexity AI, Anthropic Claude, Apple Intelligence) alongside the overall AI score and total mentions.
@@ -61,6 +58,22 @@ The data sent to whichever provider is active is limited to: the brand name and 
 3. Configuration — brand/entity name, target keywords, multi-provider API setup (with existing-connection reuse), daily auto-scan scheduling, and the ai.txt AI Crawler Safelist generator.
 
 == Changelog ==
+= 1.1.0 =
+Release date: December 19th, 2026
+
+* [Security] The Gemini API key is now sent in the `x-goog-api-key` header instead of the request URL, so it can no longer appear in server or proxy logs.
+* [Security] API keys and scan results are no longer autoloaded on every request; existing sites are migrated automatically.
+* [Security] The connection-test cache no longer stores a bare MD5 of the API key; it uses a salted HMAC.
+* [Security] Saved scan results only accept the five known engine IDs and are length-limited; saved model IDs are validated against each provider's model list.
+* [Security] Unexpected or malformed provider responses are type-checked and sanitized instead of causing PHP errors.
+* [Security] The virtual `/ai.txt` response now sends `X-Content-Type-Options: nosniff`, and saving settings without permission now shows a proper 403 error.
+* [Fixed] The daily auto-scan now also runs for sites that reuse an existing WordPress AI Client connection.
+* [Changed] The admin dashboard no longer loads fonts from Google Fonts; it uses the system font stack, so no request is made to a third party.
+* [Fixed] The virtual `/ai.txt` is now served with HTTP 200 instead of a 404 status.
+* [Improved] Translation readiness: removed concatenated and emoji-embedded strings, localized dates, made placeholders and the "Configuration Tab" link translatable, and added an accessible label to the transcript close button.
+* [Improved] Added `@since`, `@return` and explanatory code comments throughout.
+* [Updated] Tested up to WordPress 7.2.
+
 = 1.0.1 =
 Release date: October 3rd, 2026
 

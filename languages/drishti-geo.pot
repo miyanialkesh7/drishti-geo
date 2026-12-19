@@ -2,16 +2,15 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Drishti GEO - AI Visibility Tracking and Analytics 1.0.0\n"
+"Project-Id-Version: Drishti GEO - AI Visibility Tracking and Analytics 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/drishti-geo\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-15T20:46:39+02:00\n"
+"POT-Creation-Date: 2026-12-19T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: drishti-geo\n"
 
 #. Plugin Name of the plugin
@@ -39,749 +38,836 @@ msgstr ""
 msgid "https://www.techeshta.com"
 msgstr ""
 
-#: drishti-geo.php:123
-msgid "Scan failed: "
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:65
-msgid "Drishti GEO Dashboard"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:66
-#: includes/class-drishti-geo-admin.php:549
-msgid "Drishti GEO"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:102
-#: includes/class-drishti-geo-admin.php:788
-msgid "OpenRouter"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:103
-#: includes/class-drishti-geo-admin.php:789
-msgid "OpenAI"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:104
-#: includes/class-drishti-geo-admin.php:790
-msgid "Gemini"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:105
-#: includes/class-drishti-geo-admin.php:791
-msgid "Perplexity"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:106
-#: includes/class-drishti-geo-admin.php:792
-msgid "Anthropic"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:116
-msgid "AI API"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:118
-msgid "Please enter an API Key first."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:119
-msgid "Testing..."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:120
-#: includes/class-drishti-geo-admin.php:849
-msgid "Test Connection"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:121
-msgid "Network communication error occurred."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:122
-msgid "Robots.txt fix request failed."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:123
-#: includes/class-drishti-geo-admin.php:571
-msgid "Auto-Fix Blocker"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:124
-msgid "Fixing..."
-msgstr ""
-
-#. translators: %s: error message returned by the failed request.
-#: includes/class-drishti-geo-admin.php:126
-#, php-format
-msgid "Error: %s"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:127
-msgid "Failed to send generate request."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:128
-#: includes/class-drishti-geo-admin.php:922
-msgid "Generate ai.txt File"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:129
-msgid "Generating..."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:130
-msgid "Scanning..."
-msgstr ""
-
-#. translators: %s: active AI provider label (e.g. OpenAI, Gemini).
-#: includes/class-drishti-geo-admin.php:132
-#, php-format
-msgid "Querying model via %s..."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:133
-#: includes/class-drishti-geo-admin.php:682
-msgid "✅ Mentioned"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:134
-#: includes/class-drishti-geo-admin.php:684
-msgid "❌ Missing"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:135
-msgid "❌ Failed"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:136
-msgid "Rebuilding Score..."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:137
-msgid "Done! Reloading..."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:138
-#: includes/class-drishti-geo-admin.php:602
-#: includes/class-drishti-geo-admin.php:604
-msgid "Run AI Scan"
-msgstr ""
-
-#. translators: %s: error message returned by the failed request.
-#: includes/class-drishti-geo-admin.php:140
-#, php-format
-msgid "Error saving results: %s"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:141
-msgid "Failed to connect to the database to update scores."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:142
-msgid "Copied!"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:143
-msgid "Failed to copy. Please highlight and copy manually."
-msgstr ""
-
+#. translators: %s: error message returned by the failed scan.
 #. translators: %s: raw error message returned by a failed engine scan.
-#: includes/class-drishti-geo-admin.php:145
+#: drishti-geo.php:130
+#: includes/class-drishti-geo-admin.php:160
 #, php-format
 msgid "Scan failed: %s"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:146
+#: includes/class-drishti-geo-admin.php:78
+msgid "Drishti GEO Dashboard"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:79
+#: includes/class-drishti-geo-admin.php:630
+msgid "Drishti GEO"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:117
+#: includes/class-drishti-geo-admin.php:873
+msgid "OpenRouter"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:118
+#: includes/class-drishti-geo-admin.php:874
+msgid "OpenAI"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:119
+#: includes/class-drishti-geo-admin.php:875
+msgid "Gemini"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:120
+#: includes/class-drishti-geo-admin.php:876
+msgid "Perplexity"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:121
+#: includes/class-drishti-geo-admin.php:877
+msgid "Anthropic"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:131
+msgid "AI API"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:133
+msgid "Please enter an API Key first."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:134
+msgid "Testing..."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:135
+#: includes/class-drishti-geo-admin.php:948
+#: includes/class-drishti-geo-admin.php:959
+msgid "Test Connection"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:136
+msgid "Network communication error occurred."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:137
+msgid "AI blocker fix request failed."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:138
+#: includes/class-drishti-geo-admin.php:652
+msgid "Auto-Fix via ai.txt"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:139
+msgid "Fixing..."
+msgstr ""
+
+#. translators: %s: error message returned by the failed request.
+#: includes/class-drishti-geo-admin.php:141
+#, php-format
+msgid "Error: %s"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:142
+msgid "Failed to send generate request."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:143
+#: includes/class-drishti-geo-admin.php:1032
+msgid "Generate ai.txt File"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:144
+msgid "Generating..."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:145
+msgid "Scanning..."
+msgstr ""
+
+#. translators: %s: active AI provider label (e.g. OpenAI, Gemini).
+#: includes/class-drishti-geo-admin.php:147
+#, php-format
+msgid "Querying model via %s..."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:148
+#: includes/class-drishti-geo-admin.php:767
+msgid "Mentioned"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:149
+#: includes/class-drishti-geo-admin.php:769
+msgid "Missing"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:150
+msgid "Failed"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:151
+msgid "Rebuilding Score..."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:152
+msgid "Done! Reloading..."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:153
+#: includes/class-drishti-geo-admin.php:687
+#: includes/class-drishti-geo-admin.php:689
+msgid "Run AI Scan"
+msgstr ""
+
+#. translators: %s: error message returned by the failed request.
+#: includes/class-drishti-geo-admin.php:155
+#, php-format
+msgid "Error saving results: %s"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:156
+msgid "Failed to connect to the database to update scores."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:157
+msgid "Copied!"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:158
+msgid "Failed to copy. Please highlight and copy manually."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:161
 msgid "Scan failed: Network request timed out."
 msgstr ""
 
 #. translators: %s: AI engine display name (e.g. OpenAI SearchGPT).
-#: includes/class-drishti-geo-admin.php:148
+#: includes/class-drishti-geo-admin.php:163
 #, php-format
 msgid "%s Response"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:165
+#: includes/class-drishti-geo-admin.php:185
 msgid "WordPress \"Search Engine Visibility\" option is set to discourage indexing, which inserts Disallow: / to your virtual robots.txt."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:181
+#: includes/class-drishti-geo-admin.php:199
 msgid "Physical robots.txt file exists and contains a global \"Disallow: /\" directive."
 msgstr ""
 
 #. translators: %s: AI crawler user-agent name, e.g. "GPTBot"
-#: includes/class-drishti-geo-admin.php:189
+#: includes/class-drishti-geo-admin.php:207
 #, php-format
 msgid "Physical robots.txt explicitly blocks \"%s\" from crawling."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:217
-msgid "Could not access the filesystem to edit robots.txt. Please edit the file manually."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:231
-msgid "Could not write to physical robots.txt file. Please check file permissions or edit manually."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:268
-msgid "Could not access the filesystem to write ai.txt. Please check root write permissions."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:271
-msgid "Could not write ai.txt in the WordPress root directory. Please check root write permissions."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:308
-#: includes/class-drishti-geo-admin.php:337
-#: includes/class-drishti-geo-admin.php:367
-#: includes/class-drishti-geo-admin.php:417
-#: includes/class-drishti-geo-admin.php:437
+#: includes/class-drishti-geo-admin.php:332
+#: includes/class-drishti-geo-admin.php:366
+#: includes/class-drishti-geo-admin.php:397
+#: includes/class-drishti-geo-admin.php:454
+#: includes/class-drishti-geo-admin.php:476
 msgid "Insufficient permissions."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:327
+#: includes/class-drishti-geo-admin.php:354
 msgid "Connection verified successfully!"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:345
+#: includes/class-drishti-geo-admin.php:373
 msgid "Unknown or missing engine ID."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:427
-msgid "Robots.txt restrictions removed successfully!"
+#: includes/class-drishti-geo-admin.php:464
+msgid "AI crawlers granted access via ai.txt!"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:447
-msgid "ai.txt file generated successfully at the root directory!"
+#: includes/class-drishti-geo-admin.php:486
+msgid "ai.txt generated successfully! It is now served at /ai.txt."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:493
+#: includes/class-drishti-geo-admin.php:505
+msgid "You do not have permission to change these settings."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:571
 msgid "Settings saved successfully!"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:549
+#: includes/class-drishti-geo-admin.php:630
 msgid "GEO Tracker"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:550
+#: includes/class-drishti-geo-admin.php:631
 msgid "Generative Engine Optimization & AI Visibility command center."
 msgstr ""
 
-#. translators: %s: date and time of the last scan
-#: includes/class-drishti-geo-admin.php:557
+#. translators: %s: date and time of the last scan, in the site's date/time format.
+#: includes/class-drishti-geo-admin.php:638
 #, php-format
 msgid "Last Scan: %s"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:569
+#: includes/class-drishti-geo-admin.php:650
 msgid "AI Blockers Detected in robots.txt!"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:577
+#: includes/class-drishti-geo-admin.php:658
 msgid "Command Center"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:578
+#: includes/class-drishti-geo-admin.php:659
 msgid "9-Point Deep Dive"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:579
+#: includes/class-drishti-geo-admin.php:660
 msgid "Configuration"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:592
-msgid "Please fill in settings in the <a href=\"#\" class=\"go-to-settings-tab\">Configuration Tab</a> before running a scan."
+#. translators: %s: link to the Configuration tab.
+#: includes/class-drishti-geo-admin.php:675
+#, php-format
+msgid "Please fill in settings in the %s before running a scan."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:612
-msgid "Overall AI Score"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:620
-msgid "Calculated across the 9 optimization pillars."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:627
-msgid "Total Mentions"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:631
-msgid "Active AI Engines referencing your brand."
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:637
-msgid "AI Search Engine Visibility Matrix"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:642
-msgid "OpenAI SearchGPT"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:646
-msgid "Google Gemini"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:650
-msgid "Perplexity AI"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:654
-msgid "Anthropic Claude"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:658
-msgid "Apple Intelligence"
-msgstr ""
-
-#: includes/class-drishti-geo-admin.php:687
-msgid "⚪ Not Scanned"
+#: includes/class-drishti-geo-admin.php:676
+msgid "Configuration Tab"
 msgstr ""
 
 #: includes/class-drishti-geo-admin.php:697
-msgid "No scan data available. Trigger a scan to analyze visibility."
+msgid "Overall AI Score"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:703
-msgid "View Full Transcript"
+#: includes/class-drishti-geo-admin.php:705
+msgid "Calculated across the 9 optimization pillars."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:714
-msgid "GEO Optimization pillars (9-Point Check)"
+#: includes/class-drishti-geo-admin.php:712
+msgid "Total Mentions"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:715
-msgid "Review recommendations categorized under technical, content, and authority vectors."
+#: includes/class-drishti-geo-admin.php:716
+msgid "Active AI Engines referencing your brand."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:720
-msgid "No checklist analysis exists yet. Please run an AI Scan from the Command Center to populate this tab."
+#: includes/class-drishti-geo-admin.php:722
+msgid "AI Search Engine Visibility Matrix"
 msgstr ""
 
 #: includes/class-drishti-geo-admin.php:727
+msgid "OpenAI SearchGPT"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:731
+msgid "Google Gemini"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:735
+msgid "Perplexity AI"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:739
+msgid "Anthropic Claude"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:743
+msgid "Apple Intelligence"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:772
+msgid "Not Scanned"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:782
+msgid "No scan data available. Trigger a scan to analyze visibility."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:788
+msgid "View Full Transcript"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:799
+msgid "GEO Optimization pillars (9-Point Check)"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:800
+msgid "Review recommendations categorized under technical, content, and authority vectors."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:805
+msgid "No checklist analysis exists yet. Please run an AI Scan from the Command Center to populate this tab."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:812
 msgid "Technical Foundation"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:736
+#: includes/class-drishti-geo-admin.php:821
 msgid "Content Optimization"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:746
+#: includes/class-drishti-geo-admin.php:831
 msgid "Off-Page Trust & Authority"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:765
+#: includes/class-drishti-geo-admin.php:850
 msgid "General Settings"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:771
+#: includes/class-drishti-geo-admin.php:856
 msgid "Brand/Entity Name"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:774
+#: includes/class-drishti-geo-admin.php:859
 msgid "The specific brand name or entity phrase AI engines should search for (e.g. Acme Corp)."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:778
+#: includes/class-drishti-geo-admin.php:863
 msgid "Target Keywords"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:781
+#: includes/class-drishti-geo-admin.php:865
+msgid "best CRM software, enterprise solutions"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:866
 msgid "A comma-separated list of keywords that will trigger AI engine searches."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:785
+#: includes/class-drishti-geo-admin.php:870
 msgid "API Provider"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:794
+#: includes/class-drishti-geo-admin.php:879
 msgid "Select which AI provider will power the scans. Only the active provider key is required."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:802
-#: includes/class-drishti-geo-admin.php:809
-#: includes/class-drishti-geo-admin.php:816
-#: includes/class-drishti-geo-admin.php:823
-#: includes/class-drishti-geo-admin.php:830
+#: includes/class-drishti-geo-admin.php:887
+#: includes/class-drishti-geo-admin.php:895
+#: includes/class-drishti-geo-admin.php:903
+#: includes/class-drishti-geo-admin.php:911
+#: includes/class-drishti-geo-admin.php:919
 msgid "API Key"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:806
-#: includes/class-drishti-geo-admin.php:813
-#: includes/class-drishti-geo-admin.php:820
-#: includes/class-drishti-geo-admin.php:827
-#: includes/class-drishti-geo-admin.php:834
+#: includes/class-drishti-geo-admin.php:891
+#: includes/class-drishti-geo-admin.php:899
+#: includes/class-drishti-geo-admin.php:907
+#: includes/class-drishti-geo-admin.php:915
+#: includes/class-drishti-geo-admin.php:923
 msgid "Enter the API key for your selected provider to enable AI scans. You can obtain this key from the provider's developer platform."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:869
+#: includes/class-drishti-geo-admin.php:940
+msgid "Existing Connection"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:944
+msgid "Use existing connection"
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:946
+msgid "Drishti GEO detected an AI provider already configured on this site via the WordPress AI Client. Reuse it instead of entering a separate API key here."
+msgstr ""
+
+#: includes/class-drishti-geo-admin.php:979
 msgid "Model"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:876
+#: includes/class-drishti-geo-admin.php:986
 msgid "Select the AI model to use for all engine scans under this provider."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:884
+#: includes/class-drishti-geo-admin.php:994
 msgid "Automated Scan Schedule"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:889
+#: includes/class-drishti-geo-admin.php:999
 msgid "Enable Daily Auto-Scan via WP-Cron"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:891
+#: includes/class-drishti-geo-admin.php:1001
 msgid "Automatically run scans every 24 hours in the background using native WordPress scheduling."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:898
+#: includes/class-drishti-geo-admin.php:1008
 msgid "Save Settings"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:907
+#: includes/class-drishti-geo-admin.php:1017
 msgid "AI Crawler Safelist"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:910
+#: includes/class-drishti-geo-admin.php:1020
 msgid "To optimize your site for 2026 generative models, create an ai.txt file. This file sits alongside robots.txt in your site root and explicitly permits and instructs AI engines on how to crawl and read content indices."
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:937
+#: includes/class-drishti-geo-admin.php:1046
 msgid "Engine Scan Transcript"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:947
+#: includes/class-drishti-geo-admin.php:1047
+#: includes/class-drishti-geo-admin.php:1056
 msgid "Close"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:980
-msgid "Optimized"
+#. translators: %d: points awarded for an optimized pillar.
+#: includes/class-drishti-geo-admin.php:1084
+#, php-format
+msgid "Optimized (+%d)"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:982
+#: includes/class-drishti-geo-admin.php:1096
 msgid "Action Required"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:987
+#: includes/class-drishti-geo-admin.php:1101
 msgid "Current Status:"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:988
+#: includes/class-drishti-geo-admin.php:1102
 msgid "Action Step:"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:993
+#: includes/class-drishti-geo-admin.php:1107
 msgid "Recommended Implementation:"
 msgstr ""
 
-#: includes/class-drishti-geo-admin.php:994
+#: includes/class-drishti-geo-admin.php:1108
 msgid "Copy Code"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:79
+#: includes/class-drishti-geo-scanner.php:197
+msgid "No configured WordPress AI Client connection was found for this provider."
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:253
+msgid "The AI provider did not respond."
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:267
 msgid "Default (engine-specific models)"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:80
-#: includes/class-drishti-geo-scanner.php:93
-msgid "Gemini 2.5 Flash"
+#: includes/class-drishti-geo-scanner.php:268
+#: includes/class-drishti-geo-scanner.php:283
+msgid "GPT-6 Sol"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:81
-#: includes/class-drishti-geo-scanner.php:94
-msgid "Gemini 2.5 Pro"
+#: includes/class-drishti-geo-scanner.php:269
+msgid "GPT-6 Luna"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:82
-#: includes/class-drishti-geo-scanner.php:89
-msgid "GPT-4o"
+#: includes/class-drishti-geo-scanner.php:270
+msgid "GPT-6 Astra"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:83
-#: includes/class-drishti-geo-scanner.php:88
-msgid "GPT-4o Mini"
+#: includes/class-drishti-geo-scanner.php:271
+#: includes/class-drishti-geo-scanner.php:292
+msgid "Gemini 3.8 Flash"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:84
-#: includes/class-drishti-geo-scanner.php:103
-msgid "Claude 3.5 Sonnet"
+#: includes/class-drishti-geo-scanner.php:272
+msgid "Gemini 3.5 Flash-Lite"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:85
-msgid "Perplexity Sonar Large"
+#: includes/class-drishti-geo-scanner.php:273
+#: includes/class-drishti-geo-scanner.php:296
+msgid "Gemini 3.1 Pro (preview)"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:90
-msgid "GPT-3.5 Turbo"
+#: includes/class-drishti-geo-scanner.php:274
+#: includes/class-drishti-geo-scanner.php:305
+msgid "Claude Opus 5"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:95
-msgid "Gemini 2.0 Flash"
+#: includes/class-drishti-geo-scanner.php:275
+msgid "Claude Fable 5.1"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:96
-msgid "Gemini 2.0 Flash-Lite"
+#: includes/class-drishti-geo-scanner.php:276
+#: includes/class-drishti-geo-scanner.php:307
+msgid "Claude Sonnet 5"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:99
-msgid "Sonar"
+#: includes/class-drishti-geo-scanner.php:277
+msgid "Claude Haiku 4.5"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:100
-msgid "Sonar Reasoning"
+#: includes/class-drishti-geo-scanner.php:278
+msgid "Perplexity Sonar Pro"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:104
-msgid "Claude 3.5 Haiku"
+#: includes/class-drishti-geo-scanner.php:279
+msgid "Perplexity Sonar"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:105
-msgid "Claude 3 Opus"
+#: includes/class-drishti-geo-scanner.php:282
+msgid "GPT-6 Luna (fastest, lowest cost)"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:152
+#: includes/class-drishti-geo-scanner.php:284
+msgid "GPT-6 Astra (most capable)"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:285
+msgid "GPT-5.6 Luna"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:286
+msgid "GPT-5.6 Sol"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:287
+msgid "GPT-5.5"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:288
+msgid "GPT-4o Mini (legacy)"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:291
+msgid "Gemini 3.5 Flash-Lite (fastest, lowest cost)"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:293
+msgid "Gemini 3.7 Flash"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:294
+msgid "Gemini 3.6 Flash"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:295
+msgid "Gemini 3.5 Flash"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:297
+msgid "Gemini 3.1 Flash-Lite"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:300
+msgid "Sonar (fastest, lowest cost)"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:301
+msgid "Sonar Pro"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:302
+msgid "Sonar Reasoning Pro"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:306
+msgid "Claude Fable 5.1 (most capable)"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:308
+msgid "Claude Haiku 4.5 (fastest)"
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:367
 msgid "API Key is empty."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:376
+#: includes/class-drishti-geo-scanner.php:636
 msgid "The API key was rejected as unauthorized. Please verify that the key is complete and has access to the selected provider/model."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:380
+#: includes/class-drishti-geo-scanner.php:640
 msgid "The provider rejected the request due to quota or rate-limit restrictions. Check your billing/usage or try again shortly."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:384
+#: includes/class-drishti-geo-scanner.php:644
 msgid "The selected model was not found for this account. Choose a different model from the dropdown and try again."
 msgstr ""
 
 #. translators: %d HTTP response code
-#: includes/class-drishti-geo-scanner.php:387
+#: includes/class-drishti-geo-scanner.php:647
 #, php-format
 msgid "API returned HTTP code %d."
 msgstr ""
 
-#. translators: %s provider label
-#: includes/class-drishti-geo-scanner.php:399
+#: includes/class-drishti-geo-scanner.php:666
 msgid "API key is not configured. Please add your key in the Configuration tab."
 msgstr ""
 
-#. translators: %d HTTP response code
-#: includes/class-drishti-geo-scanner.php:602
+#: includes/class-drishti-geo-scanner.php:694
+msgid "No existing AI Client connection is available for this provider."
+msgstr ""
+
+#. translators: %d: HTTP response code returned by the AI provider.
+#: includes/class-drishti-geo-scanner.php:915
 #, php-format
 msgid "API response code %d."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:619
+#: includes/class-drishti-geo-scanner.php:935
 msgid "Invalid response format from API."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:634
+#: includes/class-drishti-geo-scanner.php:952
 msgid "Invalid response format from Gemini API."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:649
+#: includes/class-drishti-geo-scanner.php:970
+msgid "Anthropic declined to answer this scan prompt."
+msgstr ""
+
+#: includes/class-drishti-geo-scanner.php:982
 msgid "Invalid response format from Anthropic API."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:737
-#: includes/class-drishti-geo-scanner.php:746
+#: includes/class-drishti-geo-scanner.php:1079
+#: includes/class-drishti-geo-scanner.php:1088
 msgid "1. Brand Entity Alignment (Schema)"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:740
+#: includes/class-drishti-geo-scanner.php:1082
 msgid "Schema.org Brand, Organization, or WebSite JSON-LD markup is present on your homepage."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:741
+#: includes/class-drishti-geo-scanner.php:1083
 msgid "No action required. Your semantic structure is ready for AI LLM relationship crawlers."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:749
+#: includes/class-drishti-geo-scanner.php:1091
 msgid "No Organization or Brand schema was detected in your homepage HTML header."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:750
+#: includes/class-drishti-geo-scanner.php:1092
 msgid "Paste this JSON-LD schema markup inside the head section of your site to establish entity authority:"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:781
-#: includes/class-drishti-geo-scanner.php:791
+#: includes/class-drishti-geo-scanner.php:1123
+#: includes/class-drishti-geo-scanner.php:1133
 msgid "2. Information Freshness (Content Age)"
 msgstr ""
 
-#. translators: %s: publish date of the latest post
-#: includes/class-drishti-geo-scanner.php:785
+#. translators: %s: publish date of the latest post, formatted per the site's date format.
+#: includes/class-drishti-geo-scanner.php:1127
 #, php-format
 msgid "Your latest content was published on %s (less than 30 days ago)."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:786
+#: includes/class-drishti-geo-scanner.php:1128
 msgid "No action required. Keep updating your site regularly to feed real-time search models."
 msgstr ""
 
-#. translators: %s: publish date of the latest post
-#: includes/class-drishti-geo-scanner.php:796
+#. translators: %s: publish date of the latest post, formatted per the site's date format.
+#: includes/class-drishti-geo-scanner.php:1138
 #, php-format
 msgid "The latest post was published on %s (older than 30 days ago)."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:797
+#: includes/class-drishti-geo-scanner.php:1139
 msgid "No published posts were found on your site."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:798
+#: includes/class-drishti-geo-scanner.php:1140
 msgid "Publish a new post or update an existing one weekly. AI crawlers favor active content domains."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:821
-#: includes/class-drishti-geo-scanner.php:830
+#: includes/class-drishti-geo-scanner.php:1163
+#: includes/class-drishti-geo-scanner.php:1172
 msgid "3. Direct Answerability (FAQ/Tables)"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:824
+#: includes/class-drishti-geo-scanner.php:1166
 msgid "Structured tables, lists, or details tags are present on your homepage."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:825
+#: includes/class-drishti-geo-scanner.php:1167
 msgid "No action required. Your structure supports featured answer extractions."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:833
+#: includes/class-drishti-geo-scanner.php:1175
 msgid "No tabular listings or FAQ panels detected on the homepage."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:834
+#: includes/class-drishti-geo-scanner.php:1176
 msgid "Insert an FAQ block or a direct comparison table. AI engines look for structured blocks to parse answers directly:"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:856
-#: includes/class-drishti-geo-scanner.php:865
+#: includes/class-drishti-geo-scanner.php:1198
+#: includes/class-drishti-geo-scanner.php:1207
 msgid "4. Conversational Tone"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:859
+#: includes/class-drishti-geo-scanner.php:1201
 msgid "Homepage copy exhibits natural, first/second-person pronouns suited for chat inputs."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:860
+#: includes/class-drishti-geo-scanner.php:1202
 msgid "No action required. The copy is organic and fits standard prompt response styles."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:868
+#: includes/class-drishti-geo-scanner.php:1210
 msgid "Content has a low density of natural, relational terms (under 10 references)."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:869
+#: includes/class-drishti-geo-scanner.php:1211
 msgid "Revise text from passive academic tone to conversational tone. Optimize for NLP (Natural Language Processing):"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:902
-#: includes/class-drishti-geo-scanner.php:911
+#: includes/class-drishti-geo-scanner.php:1244
+#: includes/class-drishti-geo-scanner.php:1253
 msgid "5. Contextual Relevance (Keywords in Headings)"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:905
+#: includes/class-drishti-geo-scanner.php:1247
 msgid "All defined target keywords are indexed within title tags or H1/H2 header tags."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:906
+#: includes/class-drishti-geo-scanner.php:1248
 msgid "No action required. Your heading hierarchy clearly links keywords with site context."
 msgstr ""
 
 #. translators: %s: comma-separated list of missing target keywords
-#: includes/class-drishti-geo-scanner.php:915
+#: includes/class-drishti-geo-scanner.php:1257
 #, php-format
 msgid "Missing target keywords in headings: %s."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:916
+#: includes/class-drishti-geo-scanner.php:1258
 msgid "Ensure major keywords appear organically inside your H1 and H2 tags:"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:928
-#: includes/class-drishti-geo-scanner.php:938
+#: includes/class-drishti-geo-scanner.php:1270
+#: includes/class-drishti-geo-scanner.php:1280
 msgid "6. Direct Brand Citation"
 msgstr ""
 
-#. translators: %d: number of AI engines that mentioned the brand
-#: includes/class-drishti-geo-scanner.php:932
+#. translators: 1: number of AI engines that mentioned the brand, 2: total number of AI engines scanned.
+#: includes/class-drishti-geo-scanner.php:1274
 #, php-format
-msgid "Your brand was mentioned in %d of the 5 active AI engine search results."
+msgid "Your brand was mentioned in %1$d of the %2$d active AI engine search results."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:933
+#: includes/class-drishti-geo-scanner.php:1275
 msgid "Good off-page presence. Continue building reviews and mentions."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:941
+#: includes/class-drishti-geo-scanner.php:1283
 msgid "Your brand was not cited in any of the simulated AI search answers."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:942
+#: includes/class-drishti-geo-scanner.php:1284
 msgid "Develop organic PR, secure references on directory listings, and publish reviews to establish digital footprint."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:961
-#: includes/class-drishti-geo-scanner.php:970
+#: includes/class-drishti-geo-scanner.php:1303
+#: includes/class-drishti-geo-scanner.php:1312
 msgid "7. Authority Sources Mentions"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:964
+#: includes/class-drishti-geo-scanner.php:1306
 msgid "AI engine transcripts refer to discussions/sources on authority domains."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:965
+#: includes/class-drishti-geo-scanner.php:1307
 msgid "No action required. Your authority context is successfully mapped by AI crawlers."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:973
+#: includes/class-drishti-geo-scanner.php:1315
 msgid "No authority platform references (Reddit, Quora, Wiki) were found alongside mentions."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:974
+#: includes/class-drishti-geo-scanner.php:1316
 msgid "Participate actively in relevant subreddits, write detailed Quora answers, and secure links on high-authority wikis/media."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:982
+#: includes/class-drishti-geo-scanner.php:1324
 msgid "AI response sentiment is positive or neutral."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:983
+#: includes/class-drishti-geo-scanner.php:1325
 msgid "Keep up the customer service and clean reputational records."
 msgstr ""
 
 #. translators: 1: number of negative keyword matches, 2: number of positive keyword matches
-#: includes/class-drishti-geo-scanner.php:1002
+#: includes/class-drishti-geo-scanner.php:1346
 #, php-format
 msgid "Negative sentiment cues detected: negative keyword matches (%1$d) exceed positive matches (%2$d)."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:1003
+#: includes/class-drishti-geo-scanner.php:1347
 msgid "Evaluate transcripts for complaints, address user reviews online, and build a positive citation campaign."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:1008
+#: includes/class-drishti-geo-scanner.php:1352
 msgid "8. Sentiment Vector"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:1034
-#: includes/class-drishti-geo-scanner.php:1043
+#: includes/class-drishti-geo-scanner.php:1386
+#: includes/class-drishti-geo-scanner.php:1395
 msgid "9. EEAT Score (Author Bios)"
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:1037
+#: includes/class-drishti-geo-scanner.php:1389
 msgid "Found biographical profile details for administrators or editor authors."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:1038
+#: includes/class-drishti-geo-scanner.php:1390
 msgid "No action required. Your publishing structure demonstrates author credibility."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:1046
+#: includes/class-drishti-geo-scanner.php:1398
 msgid "No author biographical descriptions were found in active WordPress profiles."
 msgstr ""
 
-#: includes/class-drishti-geo-scanner.php:1047
+#: includes/class-drishti-geo-scanner.php:1399
 msgid "Fill in the \"Biographical Info\" text area inside your profile under WordPress Users settings to feed entity authority."
 msgstr ""
